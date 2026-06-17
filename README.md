@@ -9,7 +9,7 @@ Built at 42 Yerevan, but works anywhere on the 42 network — `intra.42.fr` and
 its subdomains (`profile.intra.42.fr`, `meta.intra.42.fr`, campus-specific
 hosts, etc.) are shared infrastructure across all campuses.
 
-Made by **natamazy**.
+Made by [**natamazy**](https://profile-v3.intra.42.fr/users/natamazy).
 
 ## Before / After
 
