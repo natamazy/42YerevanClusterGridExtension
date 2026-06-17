@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "42 Cluster Map Enhancer",
+  "version": "1.0.0",
+  "description": "Makes the 42 School intra cluster map bigger and easier to read: larger seats, visible avatars, login tooltips, and a readable activity list. Made by natamazy.",
+  "author": "natamazy",
+  "homepage_url": "https://github.com/natamazy/42YerevanClusterGridExtension",
+
+  "host_permissions": [
+    "*://intra.42.fr/*",
+    "*://*.intra.42.fr/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://intra.42.fr/*",
+        "*://*.intra.42.fr/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_title": "42 Cluster Map Enhancer",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

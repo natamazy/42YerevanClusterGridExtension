@@ -1,0 +1,149 @@
+/**
+ * 42 Cluster Map Enhancer — injected styles
+ *
+ * content.js compacts the seat SVG's coordinate system and tightens its
+ * viewBox (see compactSvg() in content.js). Everything below is what
+ * actually turns that tighter viewBox into a bigger, denser grid: the SVG
+ * fills its flex column responsively (width: 100%, height: auto) instead
+ * of using a fixed pixel size or a CSS transform: scale() hack.
+ */
+
+/* ---------------------------------------------------------------------
+ * #cluster-map layout — stable sidebar, map fills the remaining space
+ * --------------------------------------------------------------------- */
+
+#cluster-map {
+  width: 100%;
+  max-width: 100%;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* The intra's own flex-basis: 100px on .flex-item is what lets a wide
+   child (our now much larger SVG) blow out the flex container and push
+   the sidebar off-screen. min-width: 0 is the actual fix - it lets this
+   column shrink to fit instead of growing to its content's natural size. */
+#cluster-map .flex-item {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Keep the sidebar a fixed, non-negotiable width so the map can never
+   overlap or squeeze it. The intra's own rule for this element is
+   `.container-item#cluster-map .cluster-sidebar-right{flex-basis:300px}` -
+   one id + two classes beats our one id + one class, so without
+   !important here the page's 300px silently wins regardless of what we
+   set. !important is deliberate: we're overriding the host page's layout
+   declaration, not fighting our own CSS. */
+#cluster-map .cluster-sidebar-right {
+  flex: 0 0 360px !important;
+  width: 360px !important;
+  min-width: 360px !important;
+  max-width: 360px !important;
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------------
+ * Map container — drop the dead margin around the grid
+ * --------------------------------------------------------------------- */
+
+.map-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  /* The grid can get visually dense on narrow viewports; let the map area
+     scroll horizontally rather than shrinking below a readable size or
+     pushing into the sidebar. */
+  overflow-x: auto;
+}
+
+.map-container svg {
+  display: block;
+  width: 100%;
+  min-width: 480px;
+  height: auto;
+}
+
+/* Crisper, bolder seat number labels at any scale */
+.map-container svg text {
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------
+ * Occupied seats — clearer at a glance: tinted fill + green border
+ * --------------------------------------------------------------------- */
+
+.map-container svg rect.used {
+  fill: #d9f7e6;
+  stroke: #00bb55;
+  stroke-width: 2;
+  rx: 1.5;
+}
+
+.map-container svg rect.used:hover {
+  stroke: #00ff66;
+  cursor: pointer;
+}
+
+.map-container svg image[data-tooltip-login] {
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.6));
+}
+
+/* ---------------------------------------------------------------------
+ * Hover tooltip showing a seat occupant's login
+ * --------------------------------------------------------------------- */
+
+.cme-tooltip {
+  position: fixed;
+  z-index: 2147483000;
+  pointer-events: none;
+  background: rgba(20, 20, 20, 0.92);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.cme-tooltip-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------------------------------------------------------------------
+ * Sidebar activity list
+ * --------------------------------------------------------------------- */
+
+/* Note: deliberately NOT display:flex here. The native markup relies on
+   a floated `pull-right` seat-code element plus a <br> to put the
+   timestamp on its own line - display:flex would turn <br> into an inert
+   flex item and disable the float, collapsing everything onto one
+   cramped row. Keep the native block/inline flow and just prefix each
+   item with an inline-block status dot. */
+ul.activity-list,
+ul.activity-list li {
+  font-size: 16px;
+}
+
+ul.activity-list li.cme-activity-online::before,
+ul.activity-list li.cme-activity-offline::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+ul.activity-list li.cme-activity-online::before {
+  background: #00cc55;
+  box-shadow: 0 0 4px #00cc55;
+}
+
+ul.activity-list li.cme-activity-offline::before {
+  background: #888;
+}
